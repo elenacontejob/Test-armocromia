@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Armocromia — Quiz &amp; Palette</title>
+  <meta name="description" content="Fai il test rapido di armocromia: scopri sottotono, valore, contrasto e la tua palette swatch ideale." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atelier Armocromia — Scopri la tua Palette" />
+  <meta property="og:description" content="Quiz interattivo veloce per stimare stagione, sottotono e colori makeup ideali." />
+  <meta property="og:url" content="https://armocromia-quiz.netlify.app" />
+  <meta name="theme-color" content="#3d2a24" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233d2a24'/%3E%3Ccircle cx='24' cy='26' r='10' fill='%23F4A261'/%3E%3Ccircle cx='40' cy='26' r='10' fill='%23D8A7B1'/%3E%3Ccircle cx='24' cy='40' r='10' fill='%236B705C'/%3E%3Ccircle cx='40' cy='40' r='10' fill='%23C1121F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f6f1ec; --surface:#fff; --ink:#1e1917; --muted:#695e58; --rose:#9f6351; --rose-dark:#7c493a; --cream:#f4eae3; --line:#e6dbd2; --ok:#2c6b52; --radius:22px; --shadow:0 14px 36px rgba(30,25,23,.06); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans",-apple-system,sans-serif; background:radial-gradient(circle at 12% 8%,rgba(196,154,108,.16),transparent 36%),radial-gradient(circle at 88% 18%,rgba(159,99,81,.14),transparent 40%),var(--bg); color:var(--ink); line-height:1.55; padding:24px 14px 72px; }
+    .wrap { max-width:940px; margin:0 auto; }
+    .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,#241b18 0%,#3d2a24 58%,#6d473b 100%); color:#fbf6f2; border-radius:26px; padding:34px 28px; margin-bottom:20px; box-shadow:var(--shadow); }
+    .eyebrow { display:inline-flex; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:#ebd0bc; border:1px solid rgba(235,208,188,.35); padding:6px 13px; border-radius:999px; margin-bottom:14px; }
+    .hero h1 { margin:0 0 8px; font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(2rem,4.5vw,2.9rem); font-weight:700; line-height:1.08; }
+    .hero p { margin:0; max-width:620px; color:rgba(251,246,242,.86); font-size:.98rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-bottom:18px; box-shadow:var(--shadow); }
+    .card-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:14px; }
+    .card h2 { margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.65rem; font-weight:700; }
+    .card-sub { margin:0; color:var(--muted); font-size:.9rem; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    @media (max-width:660px) { .grid-2 { grid-template-columns:1fr; } }
+    label.lbl { display:block; font-size:.84rem; font-weight:700; color:var(--muted); margin-bottom:6px; }
+    input[type="text"], textarea { width:100%; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-family:inherit; font-size:.94rem; color:var(--ink); background:#fdfbfa; }
+    textarea { min-height:120px; resize:vertical; }
+    .q-item { padding:15px 0; border-top:1px solid #f0e7e0; }
+    .q-item:first-child { border-top:0; padding-top:4px; }
+    .q-title { font-weight:600; font-size:.96rem; margin-bottom:10px; }
+    .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:9px; }
+    .opt { text-align:left; background:#faf6f3; border:1px solid var(--line); border-radius:13px; padding:11px 13px; font-size:.88rem; font-weight:500; color:var(--ink); cursor:pointer; }
+    .opt.active { background:var(--rose); border-color:var(--rose); color:#fff; font-weight:600; }
+    .est-bar { margin-top:16px; background:linear-gradient(120deg,#f8efe9,#efe1d6); border:1px solid #dfd0c4; border-radius:18px; padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .est-season { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.55rem; font-weight:700; }
+    .est-meta { font-size:.88rem; color:var(--muted); }
+    .palette-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    @media (max-width:720px) { .palette-grid { grid-template-columns:1fr; } }
+    .p-card { border:1px solid var(--line); border-radius:18px; padding:16px; background:#fffdfb; cursor:pointer; }
+    .p-card.active { border:2px solid var(--rose); background:#fdf7f4; }
+    .p-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .p-name { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; font-weight:700; }
+    .p-badge { font-size:.74rem; font-weight:700; background:var(--cream); color:var(--rose-dark); padding:4px 10px; border-radius:999px; }
+    .p-desc { font-size:.84rem; color:var(--muted); margin-bottom:12px; }
+    .swatches { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; }
+    .swatch-box { text-align:center; }
+    .swatch { height:38px; border-radius:10px; border:1px solid rgba(0,0,0,.09); margin-bottom:4px; }
+    .swatch-lbl { font-size:.69rem; color:var(--muted); line-height:1.2; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+    .btn { border:0; border-radius:999px; padding:11px 19px; font-family:inherit; font-weight:600; font-size:.9rem; cursor:pointer; }
+    .btn-primary { background:var(--rose); color:#fff; }
+    .btn-soft { background:var(--cream); color:var(--ink); }
+    .btn-line { background:transparent; border:1px solid var(--line); color:var(--muted); }
+    .toast { color:var(--ok); font-weight:700; font-size:.88rem; }
+    pre.prompt-box { white-space:pre-wrap; word-break:break-word; background:#1b1615; color:#f8f1ec; border-radius:16px; padding:18px; font-size:.85rem; max-height:390px; overflow:auto; margin:0; }
+    .client-sheet { border:1px solid #e5d8ce; border-radius:22px; overflow:hidden; background:#fff; margin-top:16px; }
+    .sheet-head { background:linear-gradient(135deg,#f6ece5,#ead9cd); padding:24px; border-bottom:1px solid #e5d8ce; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .sheet-title { font-family:"Cormorant Garamond",Georgia,serif; font-size:2rem; font-weight:700; margin:0; }
+    .sheet-sub { color:var(--muted); font-size:.9rem; margin-top:4px; }
+    .sheet-tag { background:#241b18; color:#fbf6f2; padding:8px 16px; border-radius:999px; font-size:.84rem; font-weight:600; }
+    .sheet-body { padding:24px; }
+    .sheet-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; margin-bottom:18px; }
+    @media (max-width:720px) { .sheet-grid { grid-template-columns:1fr; } }
+    .sheet-box { background:#fcf9f6; border:1px solid #efe6df; border-radius:16px; padding:16px; }
+    .sheet-box h3 { margin:0 0 8px; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.35rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+    .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:.8rem; font-weight:600; border:1px solid rgba(0,0,0,.08); background:#fff; }
+    .dot { width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,.15); }
+    .sheet-raw { white-space:pre-wrap; font-size:.93rem; background:#fcf9f6; border:1px solid #efe6df; border-radius:16px; padding:18px; }
+    @media print { body{background:#fff;padding:0;} .hero,#quizCard,#paletteCard,#promptCard,.no-print{display:none!important;} .card,.client-sheet{box-shadow:none;border:0;margin:0;padding:0;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Atelier Armocromia • Consulenza &amp; Makeup</div>
+      <h1>Scheda Armocromia &amp; Makeup Studio</h1>
+      <p>Compila il quiz rapido con un clic, esplora la palette swatch della stagione e genera il prompt pronto per la scheda editoriale della cliente.</p>
+    </header>
+    <section class="card" id="quizCard">
+      <div class="card-head"><h2>1. Quiz rapido cliente</h2><p class="card-sub">Aggiorna stima, palette e prompt in tempo reale</p></div>
+      <div class="grid-2">
+        <div><label class="lbl" for="clientName">Nome cliente</label><input id="clientName" type="text" placeholder="Es. Chiara" /></div>
+        <div><label class="lbl" for="ctaText">Call to action / servizio finale</label><input id="ctaText" type="text" placeholder="Es. Sessione di base viso personalizzata" /></div>
+      </div>
+      <div id="quizContainer"></div>
+      <div class="est-bar">
+        <div><div class="est-season" id="estTitle">Stima: in attesa delle risposte</div><div class="est-meta" id="estMeta">Seleziona almeno un'opzione per calcolare sottotono, valore e contrasto.</div></div>
+        <button class="btn btn-line" id="btnReset" type="button">Azzera</button>
+      </div>
+    </section>
+    <section class="card" id="paletteCard">
+      <div class="card-head"><h2>2. Palette delle 4 stagioni</h2><p class="card-sub">Clicca una stagione per forzare il confronto</p></div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </section>
+    <section class="card" id="promptCard">
+      <div class="card-head"><h2>3. Prompt pronto per l'IA</h2><p class="card-sub">Copia e incolla insieme alla foto struccata (se disponibile)</p></div>
+      <div class="actions" style="margin-top:0;margin-bottom:12px;"><button class="btn btn-primary" id="btnCopy" type="button">Copia Prompt</button><span class="toast" id="toast"></span></div>
+      <pre class="prompt-box" id="promptOut"></pre>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>4. Anteprima Scheda Cliente</h2><p class="card-sub">Pronta per l'invio o il salvataggio in PDF</p></div>
+      <div class="no-print">
+        <label class="lbl" for="aiText">Incolla la risposta dell'IA (oppure carica la bozza d'esempio)</label>
+        <textarea id="aiText" placeholder="Incolla qui la scheda generata dall'IA..."></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnDemo" type="button">Carica bozza esempio</button>
+          <button class="btn btn-soft" id="btnApply" type="button">Aggiorna Scheda</button>
+          <button class="btn btn-line" id="btnPrint" type="button">Stampa / Salva PDF</button>
+        </div>
+      </div>
+      <article class="client-sheet">
+        <div class="sheet-head">
+          <div><h3 class="sheet-title" id="sheetClientTitle">Scheda Armocromia — Cliente</h3><div class="sheet-sub" id="sheetClientSub">Sottotono: — • Valore: — • Contrasto: —</div></div>
+          <div class="sheet-tag" id="sheetSeasonTag">Profilo in corso</div>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-grid">
+            <div class="sheet-box"><h3>Colori amici in palette</h3><div class="chips" id="sheetChips"></div></div>
+            <div class="sheet-box"><h3>Direzione Makeup</h3><div id="sheetMakeupHint" style="font-size:.9rem;color:var(--muted);"></div></div>
+          </div>
+          <div class="sheet-raw" id="sheetContent">Clicca "Carica bozza esempio" oppure incolla la risposta dell'IA qui sopra.</div>
+        </div>
+      </article>
+    </section>
+  </div>
+  <script>
+    const $=id=>document.getElementById(id);
+    const QUESTIONS=[
+      {id:"vene",title:"Vene all'interno del polso (luce naturale)",options:[{label:"Verdi / oliva",value:"Verdi o oliva (caldo)",scores:{warm:2}},{label:"Blu / viola",value:"Blu o viola (freddo)",scores:{cool:2}},{label:"Mix / neutro",value:"Mix verde e blu (neutro)",scores:{neutral:1}}]},
+      {id:"gioielli",title:"Metallo che illumina di più il viso",options:[{label:"Oro giallo",value:"Oro giallo / antico",scores:{warm:2}},{label:"Argento / oro bianco",value:"Argento / oro bianco",scores:{cool:2}},{label:"Oro rosa / entrambi",value:"Oro rosa o indifferente",scores:{neutral:1}}]},
+      {id:"maglia",title:"Maglia vicino al viso struccato",options:[{label:"Crema / avorio",value:"Crema / avorio",scores:{warm:2}},{label:"Bianco ottico",value:"Bianco ottico / puro",scores:{cool:2}},{label:"Poca differenza",value:"Poca differenza",scores:{neutral:1}}]},
+      {id:"valore",title:"Valore naturale (capelli, occhi, incarnato)",options:[{label:"Chiaro / luminoso",value:"Chiaro",scores:{light:2}},{label:"Medio",value:"Medio",scores:{light:1,deep:1}},{label:"Scuro / profondo",value:"Scuro",scores:{deep:2}}]},
+      {id:"contrasto",title:"Contrasto e intensità",options:[{label:"Soft / basso",value:"Soft / basso",scores:{soft:2}},{label:"Medio",value:"Medio",scores:{soft:1,bright:1}},{label:"Brillante / alto",value:"Brillante / alto",scores:{bright:2}}]},
+      {id:"problema",title:"Difficoltà principale nel makeup",options:[{label:"Fondotinta grigio/arancio",value:"Fondotinta troppo grigio, giallo o arancio",scores:{}},{label:"Rossetti che sbattono",value:"Rossetti che spengono o sbattono",scores:{}},{label:"Ombretti scuri pesanti",value:"Ombretti scuri che appesantiscono",scores:{}},{label:"Blush difficile",value:"Difficoltà a scegliere il blush",scores:{}}]}
+    ];
+    const SEASONS={
+      Primavera:{tag:"Caldo • Chiaro • Brillante",desc:"Luminosa, fresca e vivace. Metalli: oro giallo lucido o oro rosa.",makeup:"Base satinata neutra-calda, blush albicocca/pesca vivo, labbra corallo o nude caldo.",colors:[{name:"Albicocca",hex:"#F4A261"},{name:"Corallo",hex:"#FF6F61"},{name:"Oro caldo",hex:"#E9C46A"},{name:"Turchese",hex:"#2A9D8F"},{name:"Acqua",hex:"#A8DADC"},{name:"Avorio",hex:"#F7EFE5"}]},
+      Estate:{tag:"Freddo • Chiaro • Soft",desc:"Delicata, cipriata e armoniosa. Metalli: argento satinato, oro bianco.",makeup:"Base leggera rosata/neutra, blush rosa antico, labbra malva o lampone polveroso.",colors:[{name:"Rosa antico",hex:"#D8A7B1"},{name:"Carta zucchero",hex:"#B6C6D9"},{name:"Lavanda",hex:"#C8B8DB"},{name:"Salvia",hex:"#8FA89B"},{name:"Malva",hex:"#9E9AA7"},{name:"Perla",hex:"#EDEFF2"}]},
+      Autunno:{tag:"Caldo • Profondo • Soft",desc:"Avvolgente, terrosa e raffinata. Metalli: oro antico, bronzo, rame.",makeup:"Base naturale/satinata dorata, blush terracotta leggera, labbra mattone o caramello.",colors:[{name:"Cammello",hex:"#C68642"},{name:"Terracotta",hex:"#B85D3B"},{name:"Oliva",hex:"#6B705C"},{name:"Caramello",hex:"#D4A373"},{name:"Cioccolato",hex:"#7F4F24"},{name:"Ruggine",hex:"#8C3B2B"}]},
+      Inverno:{tag:"Freddo • Scuro • Brillante",desc:"Netta, magnetica e ad alto contrasto. Metalli: argento lucido, platino.",makeup:"Base uniforme/opaca-luminosa, blush bacca o rosa freddo, labbra ciliegia o prugna.",colors:[{name:"Nero",hex:"#141414"},{name:"Bianco ottico",hex:"#FFFFFF"},{name:"Ciliegia",hex:"#C1121F"},{name:"Blu notte",hex:"#1D3557"},{name:"Fucsia",hex:"#D81B60"},{name:"Smeraldo",hex:"#0F6B56"}]}
+    };
+    const state={answers:{},manualSeason:null};
+    function renderQuiz(){const box=$("quizContainer");box.innerHTML="";QUESTIONS.forEach(q=>{const item=document.createElement("div");item.className="q-item";item.innerHTML=`<div class="q-title">${q.title}</div>`;const opts=document.createElement("div");opts.className="opts";q.options.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(state.answers[q.id]===i?" active":"");b.textContent=o.label;b.onclick=()=>{state.answers[q.id]=i;state.manualSeason=null;update();};opts.appendChild(b);});item.appendChild(opts);box.appendChild(item);});}
+    function calcEstimate(){const s={warm:0,cool:0,light:0,deep:0,soft:0,bright:0};let c=0;QUESTIONS.forEach(q=>{const i=state.answers[q.id];if(i!==undefined){c++;Object.entries(q.options[i].scores).forEach(([k,v])=>s[k]+=v);}});if(!c)return{season:null,undertone:"—",value:"—",contrast:"—"};const undertone=s.warm>s.cool?"Caldo":s.cool>s.warm?"Freddo":"Neutro";const value=s.light>s.deep?"Chiaro":s.deep>s.light?"Scuro":"Medio";const contrast=s.soft>s.bright?"Soft":s.bright>s.soft?"Brillante":"Medio";const season=s.warm>=s.cool?(s.bright>s.soft||s.light>s.deep?"Primavera":"Autunno"):(s.bright>s.soft||s.deep>s.light?"Inverno":"Estate");return{season,undertone,value,contrast};}
+    function renderPalettes(active){const g=$("paletteGrid");g.innerHTML="";Object.entries(SEASONS).forEach(([n,d])=>{const c=document.createElement("div");c.className="p-card"+(active===n?" active":"");c.innerHTML=`<div class="p-top"><span class="p-name">${n}</span><span class="p-badge">${d.tag}</span></div><div class="p-desc">${d.desc}</div><div class="swatches">${d.colors.map(x=>`<div class="swatch-box"><div class="swatch" style="background:${x.hex}"></div><div class="swatch-lbl">${x.name}</div></div>`).join("")}</div>`;c.onclick=()=>{state.manualSeason=n;update();};g.appendChild(c);});}
+    function buildPrompt(est,active){const name=$("clientName").value.trim()||"Cliente";const cta=$("ctaText").value.trim();const ans=QUESTIONS.map(q=>{const i=state.answers[q.id];return`- ${q.title}: ${i!==undefined?q.options[i].value:"Non indicato"}`;}).join("\n");return`Agisci come consulente di armocromia e makeup artist. Crea una scheda personalizzata per ${name} in italiano, elegante e chiara.\nRegole: usa tono dubitativo/valorizzante ("tendi a...", "profilo suggerisce...") se mancano le foto, e aggiungi alla fine una sezione separata "NOTE PER ME (Revisione visiva)".\n${cta?`CTA finale: ${cta}\n`:""}${active?`Stima quiz: ${active} (${est.undertone}, ${est.value}, ${est.contrast})\n`:""}Risposte:\n${ans}`;}
+    function renderSheet(est,active){const name=$("clientName").value.trim()||"Cliente";$("sheetClientTitle").textContent=`Scheda Armocromia — ${name}`;$("sheetClientSub").textContent=`Sottotono: ${est.undertone} • Valore: ${est.value} • Contrasto: ${est.contrast}`;$("sheetSeasonTag").textContent=active?`Profilo: ${active}`:"Profilo in corso";const d=active?SEASONS[active]:SEASONS.Autunno;$("sheetChips").innerHTML=d.colors.map(x=>`<span class="chip"><span class="dot" style="background:${x.hex}"></span>${x.name}</span>`).join("");$("sheetMakeupHint").textContent=d.makeup;}
+    function update(){renderQuiz();const est=calcEstimate();const active=state.manualSeason||est.season;$("estTitle").textContent=active?`Stima: ${active}`:"Stima: in attesa delle risposte";$("estMeta").textContent=active?`Sottotono: ${est.undertone} • Valore: ${est.value} • Contrasto: ${est.contrast}`:"Seleziona almeno un'opzione per calcolare sottotono, valore e contrasto.";renderPalettes(active);$("promptOut").textContent=buildPrompt(est,active);renderSheet(est,active);}
+    function toast(m){$("toast").textContent=m;setTimeout(()=>{$("toast").textContent="";},2200);}
+    $("clientName").oninput=update;$("ctaText").oninput=update;
+    $("btnReset").onclick=()=>{state.answers={};state.manualSeason=null;update();toast("Quiz azzerato");};
+    $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("promptOut").textContent);toast("Prompt copiato!");}catch{toast("Copia manuale dal riquadro");}};
+    $("btnDemo").onclick=()=>{const demo="Ciao Chiara! Il tuo profilo suggerisce una tendenza Autunno (caldo, profondo, armonioso).\n\n• Colori amici vicino al viso: cammello, terracotta, verde oliva, caramello, cioccolato.\n• Da evitare vicino al viso: nero assoluto, bianco ottico, fucsia acceso.\n• Base viso: sottotono caldo/neutro-caldo leggero, finish naturale o satinato.\n• Blush & labbra: pesca caldo o terracotta leggera di giorno; mattone/rame la sera.\n• Occhi: bronzo, taupe caldo, verde oliva sfumato.\n\nNOTE PER ME (Revisione visiva): controlla il sottotono del collo e la tenuta del fondotinta alla luce naturale vicino a una finestra.";$("clientName").value="Chiara";state.manualSeason="Autunno";$("aiText").value=demo;$("sheetContent").textContent=demo;update();};
+    $("btnApply").onclick=()=>{const t=$("aiText").value.trim();if(t)$("sheetContent").textContent=t;};
+    $("btnPrint").onclick=()=>{const t=$("aiText").value.trim();if(t)$("sheetContent").textContent=t;window.print();};
+    update();
+  </script>
+</body>
+</html>
